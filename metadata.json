@@ -1,0 +1,6 @@
+{
+  "name": "Charvi Cyber Center",
+  "description": "Online printing, document scanning, and money transfer service hub with customer dashboard, live order tracking, and bill & invoice generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for a Charvi Cyber Center customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "phone", "createdAt", "updatedAt"]
+    },
+    "ServiceOrder": {
+      "title": "ServiceOrder",
+      "description": "An online printing, document scanning, or money transfer service order.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^CCC-[0-9]{6}$"
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": ["printing", "scanning", "money_transfer", "govt_services"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "detailsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "feeAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["received", "processing", "ready", "completed", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "upi", "card", "pay_at_pickup"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "operatorNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "invoiceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "trackingCode",
+        "customerId",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "serviceType",
+        "title",
+        "detailsSummary",
+        "quantity",
+        "amount",
+        "feeAmount",
+        "status",
+        "paymentStatus",
+        "paymentMethod",
+        "notes",
+        "operatorNotes",
+        "invoiceId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "A bill and tax/service invoice generated for a customer or counter transaction.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^INV-[0-9]{4,8}$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid", "partial"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "upi", "card", "pay_at_pickup"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "issued", "paid", "void"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "invoiceNumber",
+        "orderId",
+        "customerId",
+        "createdBy",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "subtotal",
+        "taxRate",
+        "taxAmount",
+        "discount",
+        "totalAmount",
+        "itemCount",
+        "paymentStatus",
+        "paymentMethod",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "An individual service line item belonging to an invoice.",
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["printing", "scanning", "money_transfer", "govt_services", "binding", "other"]
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "lineTotal": {
+          "type": "number"
+        }
+      },
+      "required": ["description", "category", "quantity", "unitPrice", "lineTotal"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents isolated to owner and shop admins."
+    },
+    "/admins/{userId}": {
+      "schema": "AdminMarker",
+      "description": "Trusted shop admin registry documents."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/ServiceOrder" },
+      "description": "Service orders for online printing, scanning, and money transfers."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Bills and tax invoices linked to customer orders or counter sales."
+    },
+    "/invoices/{invoiceId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/InvoiceItem" },
+      "description": "Subcollection of line items belonging to a parent invoice."
+    }
+  }
+}
